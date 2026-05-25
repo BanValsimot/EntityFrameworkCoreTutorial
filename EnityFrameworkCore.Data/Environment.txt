@@ -1,0 +1,71 @@
+﻿WHY WE USED THE ENVIRONMENT CLASS
+
+At first, the database connection string was:
+
+"Data Source=FootballLeague_EFCore.db"
+
+This creates a relative path.
+That means the database file is created in the folder where the application 
+is running (usually the /bin/Debug/... folder).
+
+PROBLEM WITH THIS APPROACH
+
+The database can end up in different locations
+Multiple database files can be created
+It is easy to accidentally delete the database (e.g. when cleaning the bin folder)
+The location is not predictable
+
+SOLUTION USING ENVIRONMENT
+
+We used the Environment class to get a fixed system folder:
+
+Environment.SpecialFolder.LocalApplicationData
+
+Then we build the full path:
+
+C:\Users<User>\AppData\Local\FootballLeague_EFCore.db
+
+MAIN IDEA
+
+Instead of letting the database be created wherever the app runs, 
+we define a stable and consistent location.
+
+ADVANTAGES
+
+Same location every time
+Not dependent on project structure
+More reliable and predictable
+Better practice for real applications
+
+ONE-LINE SUMMARY
+
+Environment is used to store the database in a fixed OS-defined location 
+instead of a random runtime folder.
+
+WHAT IS THE FIXED LOCATION?
+
+The fixed location comes from: Environment.SpecialFolder.LocalApplicationData
+
+This is a standard folder defined by the operating system for storing application data.
+
+EXAMPLE (Windows): C:\Users<YourUser>\AppData\Local
+
+Your database file will be stored here: C:\Users<YourUser>\AppData\Local\FootballLeague_EFCore.db
+
+WHAT THIS FOLDER IS FOR
+
+Storing app-specific data
+Not meant for user documents
+Hidden by default
+Safe place for local application files
+
+WHY IT IS CALLED "FIXED"
+
+The location is always the same for the current user
+It does not depend on WHERE the app is running
+It does not change between builds or runs
+
+ONE-LINE SUMMARY
+
+The fixed location is a standard OS folder (AppData\Local) where 
+applications store their data reliably.
